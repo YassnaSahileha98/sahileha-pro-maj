@@ -1,0 +1,13 @@
+{
+  "app": "com.sahileha.sticker",
+  "versionCode": 4,
+  "versionName": "1.3",
+  "apk": "https://raw.githubusercontent.com/YassnaSahileha98/sahileha-pro-maj/main/sahelha-sticker/Sahelha_Sticker_1.3.apk",
+  "sha256": "3b753d3036ba87fd7472851f6e336d33d7f9c18b2e49a2bce4aa54eead2342db",
+  "taille": 1950248,
+  "obligatoire": true,
+  "minVersionCode": 4,
+  "date": "2026-12-19",
+  "notes_fr": "• Quand une image tarde, l'application le dit clairement : « patientez jusqu'à 40 secondes », avec une barre qui avance.\n• Si une image ne vient pas, nouvel essai automatique : plus jamais de case vide.\n• Images gratuites plus fiables : le rythme du service est suivi exactement.\n• Fini le compte à rebours et la proposition de relier un serveur.",
+  "notes_ar": "• كي تبطى الصورة، التطبيق يقولها بالواضح: « استنى حتى 40 ثانية » مع شريط يتقدم.\n• إذا ما جاتش الصورة، يعاود وحدو: ما تبقاش خانة فارغة.\n• الصور المجانية ولات مضمونة أكثر: نتبعو وتيرة الخدمة بالضبط.\n• حذفنا العدّاد واقتراح ربط السيرفر."
+}
