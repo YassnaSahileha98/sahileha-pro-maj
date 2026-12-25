@@ -49,7 +49,7 @@ function ilya(d){var m=Math.max(1,Math.round((Date.now()-new Date(d))/6e4)),f;tr
 if(!robot())setTimeout(function(){
  depot('latest').then(function(x){var m=x&&/^maj-0*(\d+)$/.exec(x.n);if(!m)return;$$('[data-maj]').forEach(function(e){e.textContent=e.dataset.maj.replace('%',m[1]).replace('@',ilya(x.d));e.hidden=false})}).catch(function(){});
  depot('tags/distr').then(function(x){var a=x&&x.f.filter(function(f){return/^SAHILEHA_DISTR_\d+\.apk$/.test(f.n)}).sort(function(p,q){return p.n<q.n?1:-1})[0];if(a){D.apk=a.u;$$('[data-dl=apk]').forEach(function(e){e.href=a.u})}}).catch(function(){});
- depot('tags/essai').then(function(x){var a=x&&x.f.filter(function(f){return f.n==='SAHILEHA_PRO_Essai.exe'&&f.s>2e8})[0];if(!a)return;direct=true;D.dl=a.u;$$('[data-dl=pc]').forEach(function(e){e.href=a.u;e.removeAttribute('target')})}).catch(function(){})},600);
+ depot('tags/essai').then(function(x){var a=x&&x.f.filter(function(f){return f.n==='SAHILEHA_PRO_Essai.exe'&&f.s>2e8})[0];if(!a)return;direct=true;D.dl=a.u;var h=/^sha256:([0-9a-f]{64})$/.exec(a.h);if(h){D.sha=h[1];$$('.somme').forEach(function(e){e.textContent=h[1]})}$$('[data-dl=pc]').forEach(function(e){e.href=a.u;e.removeAttribute('target')})}).catch(function(){})},600);
 
 /* ───────── petit message ───────── */
 var tst;function dire(x,k){if(tst)tst.remove();tst=el('div','toast');tst.setAttribute('role','status');tst.appendChild(ic(k||'check'));tst.appendChild(el('span','',x));R.appendChild(tst);var m=tst;setTimeout(function(){m.remove()},5200)}
