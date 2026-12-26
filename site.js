@@ -43,13 +43,13 @@ if(!robot()){fetch('https://get.geojs.io/v1/ip/geo.json',{credentials:'omit',ref
  document.addEventListener('visibilitychange',function(){if(document.visibilityState==='hidden'&&Date.now()-V.t0>6000)une()})}
 
 /* ───────── en direct : la dernière mise à jour publiée, et les liens de téléchargement du moment ───────── */
-var DEPOT='https://github.com/YassnaSahileha98/sahileha-pro-maj/releases/download/',direct=false;
+var DEPOT='https://github.com/YassnaSahileha98/sahileha-pro-maj/releases/download/',direct=true;
 function depot(p){var k='gh_'+p,c=null;try{c=JSON.parse(sessionStorage.getItem(k)||'null')}catch(e){}if(c&&Date.now()-c.t<18e5)return Promise.resolve(c.d);return fetch('https://api.github.com/repos/YassnaSahileha98/sahileha-pro-maj/releases/'+p,{credentials:'omit',referrerPolicy:'no-referrer'}).then(function(r){return r.ok?r.json():null}).then(function(j){var d=j&&j.tag_name?{n:String(j.tag_name),d:j.published_at,f:(j.assets||[]).map(function(a){return{n:String(a.name),u:String(a.browser_download_url),s:+a.size,h:String(a.digest||'')}}).filter(function(a){return a.u.indexOf(DEPOT)===0}).slice(0,30)}:0;try{sessionStorage.setItem(k,JSON.stringify({t:Date.now(),d:d}))}catch(e){}return d})}
 function ilya(d){var m=Math.max(1,Math.round((Date.now()-new Date(d))/6e4)),f;try{f=new Intl.RelativeTimeFormat(L==='ar'?'ar-u-nu-latn':L,{numeric:'auto'})}catch(e){return''}return m<60?f.format(-m,'minute'):m<1440?f.format(-Math.round(m/60),'hour'):f.format(-Math.round(m/1440),'day')}
 if(!robot())setTimeout(function(){
  depot('latest').then(function(x){var m=x&&/^maj-0*(\d+)$/.exec(x.n);if(!m)return;$$('[data-maj]').forEach(function(e){e.textContent=e.dataset.maj.replace('%',m[1]).replace('@',ilya(x.d));e.hidden=false})}).catch(function(){});
  depot('tags/distr').then(function(x){var a=x&&x.f.filter(function(f){return/^SAHILEHA_DISTR_\d+\.apk$/.test(f.n)}).sort(function(p,q){return p.n<q.n?1:-1})[0];if(a){D.apk=a.u;$$('[data-dl=apk]').forEach(function(e){e.href=a.u})}}).catch(function(){});
- depot('tags/essai').then(function(x){var a=x&&x.f.filter(function(f){return f.n==='SAHILEHA_PRO_Essai.exe'&&f.s>2e8})[0];if(!a)return;direct=true;D.dl=a.u;var h=/^sha256:([0-9a-f]{64})$/.exec(a.h);if(h){D.sha=h[1];$$('.somme').forEach(function(e){e.textContent=h[1]})}$$('[data-dl=pc]').forEach(function(e){e.href=a.u;e.removeAttribute('target')})}).catch(function(){})},600);
+ depot('tags/windows').then(function(x){var a=x&&x.f.filter(function(f){return f.n==='SAHILEHA_PRO_Setup.exe'&&f.s>1e8})[0];if(!a)return;D.dl=a.u;var h=/^sha256:([0-9a-f]{64})$/.exec(a.h);if(h){D.sha=h[1];$$('.somme').forEach(function(e){e.textContent=h[1]})}$$('[data-dl=pc]').forEach(function(e){e.href=a.u;e.removeAttribute('target')})}).catch(function(){})},600);
 
 /* ───────── petit message ───────── */
 var tst;function dire(x,k){if(tst)tst.remove();tst=el('div','toast');tst.setAttribute('role','status');tst.appendChild(ic(k||'check'));tst.appendChild(el('span','',x));R.appendChild(tst);var m=tst;setTimeout(function(){m.remove()},5200)}
